@@ -323,7 +323,7 @@ func (r *Runner) Changed(sha string) (string, []string, error) {
 	modules := map[string]int{}
 	for _, ch := range changes {
 		p := ch.Path
-		if !strings.HasSuffix(p, ".java") || strings.Contains(p, "/src/test/") || (r.Ignored != nil && r.Ignored(p)) {
+		if !strings.HasSuffix(p, ".java") || strings.Contains("/"+p, "/src/test/") || (r.Ignored != nil && r.Ignored(p)) {
 			continue
 		}
 		old, added := oldLines(ch.Patch), ch.Added
@@ -431,7 +431,7 @@ func moduleOf(path string) string {
 func (r *Runner) callers(sha, module string, files []string, changed map[string]bool) []string {
 	var paths []string
 	for _, f := range files {
-		if strings.HasSuffix(f, ".java") && !strings.Contains(f, "/src/test/") && (module == "" || strings.HasPrefix(f, module+"/")) {
+		if strings.HasSuffix(f, ".java") && !strings.Contains("/"+f, "/src/test/") && (module == "" || strings.HasPrefix(f, module+"/")) {
 			paths = append(paths, f)
 		}
 	}
